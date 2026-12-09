@@ -7,6 +7,11 @@ A super simple website application that allows students to view and sign up for 
 - View all available extracurricular activities
 - Sign up for activities
 
+Activities may include a `difficulty` field set to `Beginner`, `Intermediate`, or
+`Advanced`. Leave it out for activities open to all levels. The difficulty
+filter's **All Levels** option shows only activities without a difficulty;
+**Any Difficulty** shows activities regardless of difficulty.
+
 ## Development Guide
 
 For detailed setup and development instructions, please refer to our [Development Guide](../docs/how-to-develop.md).
