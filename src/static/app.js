@@ -522,6 +522,14 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
+    const shareText = `Check out ${name} at our school: ${details.description} (${formattedSchedule})`;
+    const pageUrl = window.location.href.split("#")[0];
+    const shareUrls = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}&quote=${encodeURIComponent(shareText)}`,
+      x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`,
+      email: `mailto:?subject=${encodeURIComponent(name)}&body=${encodeURIComponent(shareText + "\n" + pageUrl)}`,
+    };
+
     activityCard.innerHTML = `
       ${tagHtml}
       <h4>${name}</h4>
@@ -555,6 +563,13 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("")}
         </ul>
       </div>
+      <div class="share-buttons">
+        <span class="share-label">Share:</span>
+        <a class="share-button" target="_blank" rel="noopener noreferrer" title="Share on Facebook" href="${shareUrls.facebook}">Facebook</a>
+        <a class="share-button" target="_blank" rel="noopener noreferrer" title="Share on X" href="${shareUrls.x}">X</a>
+        <a class="share-button" title="Share by email" href="${shareUrls.email}">Email</a>
+        <button type="button" class="share-button copy-link-button" title="Copy a message to share">Copy</button>
+      </div>
       <div class="activity-card-actions">
         ${
           currentUser
@@ -573,6 +588,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       </div>
     `;
+
+    activityCard.querySelector(".copy-link-button").addEventListener("click", async (e) => {
+      const button = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(`${shareText} ${pageUrl}`);
+        button.textContent = "Copied!";
+      } catch (err) {
+        button.textContent = "Failed";
+      }
+      setTimeout(() => (button.textContent = "Copy"), 2000);
+    });
 
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");
